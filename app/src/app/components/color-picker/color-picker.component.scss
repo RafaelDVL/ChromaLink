@@ -1,0 +1,19 @@
+.color-input {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+}
+
+.rgb-inputs {
+  display: flex;
+  gap: 8px;
+}
+
+.rgb-item {
+  flex: 1;
+  --padding-start: 8px;
+  text-align: center;
+}

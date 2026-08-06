@@ -1,0 +1,47 @@
+<ion-item lines="none">
+  <ion-label>Cor</ion-label>
+  <input
+    type="color"
+    class="color-input"
+    [value]="hex"
+    (change)="onInput($event)"
+  />
+</ion-item>
+
+<div class="rgb-inputs">
+  <ion-item lines="none" class="rgb-item">
+    <ion-label position="stacked">R</ion-label>
+    <ion-input
+      type="number"
+      min="0"
+      max="255"
+      inputmode="numeric"
+      [value]="color.r"
+      (ionChange)="onChannelChange('r', $event)"
+    ></ion-input>
+  </ion-item>
+
+  <ion-item lines="none" class="rgb-item">
+    <ion-label position="stacked">G</ion-label>
+    <ion-input
+      type="number"
+      min="0"
+      max="255"
+      inputmode="numeric"
+      [value]="color.g"
+      (ionChange)="onChannelChange('g', $event)"
+    ></ion-input>
+  </ion-item>
+
+  <ion-item lines="none" class="rgb-item">
+    <ion-label position="stacked">B</ion-label>
+    <ion-input
+      type="number"
+      min="0"
+      max="255"
+      inputmode="numeric"
+      [value]="color.b"
+      (ionChange)="onChannelChange('b', $event)"
+    ></ion-input>
+  </ion-item>
+</div>

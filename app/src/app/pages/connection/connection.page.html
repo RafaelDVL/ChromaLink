@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>ChromaLink</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="connect-form">
+    <ion-item>
+      <ion-label position="stacked">IP do ESP32</ion-label>
+      <ion-input
+        [(ngModel)]="host"
+        placeholder="192.168.0.42"
+        inputmode="url"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        (keyup.enter)="connect()"
+      ></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="ion-margin-top" [disabled]="!host || connecting" (click)="connect()">
+      <ion-spinner *ngIf="connecting" name="dots"></ion-spinner>
+      <span *ngIf="!connecting">Conectar</span>
+    </ion-button>
+
+    <ion-text color="danger" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+  </div>
+</ion-content>

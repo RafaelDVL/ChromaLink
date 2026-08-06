@@ -1,0 +1,15 @@
+<ion-grid>
+  <ion-row>
+    <ion-col size="4" *ngFor="let effect of effects">
+      <ion-card
+        button
+        [color]="effect.index === selectedIndex ? 'primary' : undefined"
+        (click)="select(effect.index)"
+      >
+        <ion-card-content class="ion-text-center">
+          {{ effect.name }}
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+  </ion-row>
+</ion-grid>

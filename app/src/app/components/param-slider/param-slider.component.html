@@ -1,0 +1,11 @@
+<div class="slider-header">
+  <ion-icon *ngIf="icon" [name]="icon"></ion-icon>
+  <span class="slider-label">{{ label }}</span>
+  <span class="slider-value">{{ value }}</span>
+</div>
+<ion-range
+  [min]="min"
+  [max]="max"
+  [value]="value"
+  (ionInput)="onIonInput($event)"
+></ion-range>

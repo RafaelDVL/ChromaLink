@@ -1,0 +1,76 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>ChromaLink</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="control-content">
+  <ng-container *ngIf="state$ | async as state">
+    <section class="panel">
+      <h2 class="panel-title">
+        <ion-icon name="color-palette-outline"></ion-icon>
+        Cor
+      </h2>
+      <app-color-picker [color]="state.color" (colorChanged)="onColorChanged($event)"></app-color-picker>
+    </section>
+
+    <section class="panel">
+      <h2 class="panel-title">
+        <ion-icon name="options-outline"></ion-icon>
+        Ajustes
+      </h2>
+      <app-param-slider
+        label="Brilho"
+        icon="sunny-outline"
+        [min]="0"
+        [max]="255"
+        [value]="state.brightness"
+        (valueChanged)="onBrightnessChanged($event)"
+      ></app-param-slider>
+
+      <app-param-slider
+        label="Velocidade"
+        icon="speedometer-outline"
+        [min]="0"
+        [max]="255"
+        [value]="state.speed"
+        (valueChanged)="onSpeedChanged($event)"
+      ></app-param-slider>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          Efeito
+        </h2>
+
+        <ion-segment
+          *ngIf="state.effect.directional"
+          class="direction-segment"
+          [value]="state.reversed ? 'reverse' : 'forward'"
+          (ionChange)="onDirectionSegmentChange($event)"
+        >
+          <ion-segment-button value="forward">
+            <ion-icon name="arrow-forward-outline"></ion-icon>
+          </ion-segment-button>
+          <ion-segment-button value="reverse">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+          </ion-segment-button>
+        </ion-segment>
+      </div>
+
+      <app-effect-picker
+        [effects]="(effects$ | async) ?? []"
+        [selectedIndex]="state.effect.index"
+        (effectSelected)="onEffectSelected($event)"
+      ></app-effect-picker>
+
+      <app-led-preview
+        [effectName]="state.effect.name"
+        [color]="state.color"
+        [reversed]="state.reversed"
+      ></app-led-preview>
+    </section>
+  </ng-container>
+</ion-content>

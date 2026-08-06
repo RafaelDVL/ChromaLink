@@ -1,0 +1,53 @@
+.control-content {
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 12px;
+  --padding-bottom: 24px;
+}
+
+.panel {
+  background: var(--ion-card-background, var(--ion-color-step-100, #1c1c1e));
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 18px;
+    color: var(--ion-color-primary);
+  }
+}
+
+.direction-segment {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min-content;
+  width: auto;
+  flex: 0 0 auto;
+  margin-bottom: 10px;
+
+  ion-segment-button {
+    min-width: 44px;
+    max-width: 44px;
+    --padding-start: 10px;
+    --padding-end: 10px;
+  }
+}
